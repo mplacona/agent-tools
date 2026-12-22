@@ -30,13 +30,13 @@ Be careful with:
 - **Rules about money, credentials, deleting data, messaging people or production.** Never delete one because a test didn't notice it missing. It goes only when a working check replaces it, or the user says so by name.
 - **Rules you can't explain.** Ask. An odd rule often records an old incident. `git log -S "<text>" -- <file>` may show why.
 
-Report: the total size, a table of claims with file:line, label, evidence and proposed action, and the size you expect at the end. **Stop. Change nothing until the user approves.**
+Report the total size, a table of claims, and the size you expect at the end. Give the table four columns: line, label, claim and evidence, with a few words in each so it fits a terminal. Put related lines in one row. Ask any questions after the table. **Stop. Change nothing until the user approves.**
 
 ## 3. Build the checks first
 
 For each approved Enforce claim, read `references/checks.md` and pick the cheapest thing that works: an existing linter setting, a test, a CI or pre-commit check, or an agent hook.
 
-Prove each check both ways: it fires on a real violation and stays quiet on normal work. Only then delete the text it replaces. Make one command run all the checks and mention that command in the instructions. Agents don't run a check nobody told them about.
+Prove each check both ways, **including checks that were already there**: break the rule on purpose and watch it fail, undo that, and watch it pass. Show both results. Only then delete the text it replaces. Make one command run all the checks and mention that command in the instructions. Agents don't run a check nobody told them about.
 
 Then make the approved deletions on a branch, in a separate commit so they are easy to undo.
 
