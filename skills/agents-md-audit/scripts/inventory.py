@@ -24,7 +24,7 @@ PATH = re.compile(r"`((?:~/|\.{1,2}/)?[\w.-]+(?:/[\w.-]+)+/?)`")
 MAKE = re.compile(r"`make ([\w-]+)`")
 NPM = re.compile(r"`(?:npm|pnpm|yarn|bun) run ([\w:-]+)`")
 RULE = re.compile(r"\b(never|always|must|do not|don't|only ever|make sure)\b", re.I)
-DATED = re.compile(r"^#{1,6} .*(\bas of\b|follow-?ups|to-?do|changelog|recent changes|current status)", re.I)
+DATED = re.compile(r"^#{1,6} .*(\bas of\b|follow-?ups|to-?do|recent changes|current status)", re.I)
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\bsk-[A-Za-z0-9_-]{20,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\bAKIA[0-9A-Z]{16}\b|\bxox[abprs]-[\w-]{10,}")
 
 
