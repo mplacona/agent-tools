@@ -4,7 +4,7 @@ Small tools for people who build software with coding agents. Each one started a
 
 | Tool | What it does | Install |
 |---|---|---|
-| [agents-md-audit](skills/agents-md-audit) | Finds out which parts of your `AGENTS.md` or `CLAUDE.md` are doing anything, and turns rules into checks | `npx skills add mplacona/agent-tools --skill agents-md-audit` |
+| [agents-md-audit](skills/agents-md-audit) | Finds out which parts of your `AGENTS.md` or `CLAUDE.md` are doing anything, and turns rules into checks | [Clone and copy](skills/agents-md-audit#install) |
 
 Skills work with Claude Code, Codex and other agents that read `SKILL.md`. They run with your agent's permissions, so read one before you install it.
 

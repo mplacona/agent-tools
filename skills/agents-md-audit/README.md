@@ -2,6 +2,18 @@
 
 A skill for coding agents that finds out which parts of your `AGENTS.md` or `CLAUDE.md` are doing anything.
 
+## Install
+
+```bash
+git clone https://github.com/mplacona/agent-tools.git
+mkdir -p ~/.claude/skills
+cp -R agent-tools/skills/agents-md-audit ~/.claude/skills/
+```
+
+That's for Claude Code. For Codex, use `~/.agents/skills` instead of `~/.claude/skills`.
+
+If you prefer the skills.sh CLI, this does the same job:
+
 ```bash
 npx skills add mplacona/agent-tools --skill agents-md-audit
 ```
