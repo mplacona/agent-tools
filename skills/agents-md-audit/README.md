@@ -39,7 +39,7 @@ python3 skills/agents-md-audit/scripts/ablate.py plan examples/agents-md-audit/.
 python3 skills/agents-md-audit/scripts/ablate.py run examples/agents-md-audit/.agents-audit/eval.json --yes   # starts 6 agent runs
 ```
 
-When I ran it with Sonnet on 22 December 2026, 1,392 bytes and 114 bytes both scored 100 in all three runs, so the short file stayed. The six runs cost $0.42. It's one easy task, there to show the tool working rather than to prove a point.
+When I ran it with Sonnet on 22 December 2026, the original 1,392 bytes and the 103 bytes left after an audit both scored 100 in all three runs, so the short file stayed. The six runs cost $0.43. It's one easy task, there to show the tool working rather than to prove a point.
 
 ## Limits
 
