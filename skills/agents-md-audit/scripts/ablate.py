@@ -191,7 +191,7 @@ def report(ev: Eval, rows: list[dict]) -> str:
             out.append(f"- {t} / {n}: {c} passed {sum(sel)} of {len(sel)}")
     usd = [r["usd"] for r in rows if r["usd"] is not None]
     out.append(f"\n{len(rows)} agent runs" + (f", ${sum(usd):.2f} as reported by the agent." if usd else "."))
-    out.append(f"{ev.reps} runs per cell can show large effects only. The result covers these tasks and this model.")
+    out.append(f"{ev.reps} run{'' if ev.reps == 1 else 's'} per cell can show large effects only. The result covers these tasks and this model.")
     return "\n".join(out)
 
 
