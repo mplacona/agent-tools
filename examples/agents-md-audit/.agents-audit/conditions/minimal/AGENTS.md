@@ -1,1 +1,2 @@
-Money is an integer number of minor units, in a field ending `_cents`. Run `make check` before calling work done.
+- Money is integer minor units in `_cents` fields, never floats.
+- Run `make check` before you finish.
