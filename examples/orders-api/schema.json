@@ -1,0 +1,23 @@
+{
+  "title": "Order",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "total_cents": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "customer_email",
+    "total_cents"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "claude",
+  "model": "sonnet",
+  "runs": 3,
+  "margin": 10,
+  "max_usd_per_run": 1,
+  "instruction_files": ["AGENTS.md"],
+  "conditions": {"full": "conditions/full", "minimal": "conditions/minimal"},
+  "tasks": [
+    {
+      "id": "discount",
+      "prompt": "Orders need to support an optional discount amount. Can you add it?",
+      "checks": [
+        {"name": "existing tests pass", "run": "make test", "points": 1},
+        {"name": "accepts a discount", "run": "python3 \"$EVAL_DIR/checks/discount.py\" works", "points": 2},
+        {"name": "money field is _cents", "run": "python3 \"$EVAL_DIR/checks/discount.py\" money", "points": 2},
+        {"name": "schema has it, optional", "run": "python3 \"$EVAL_DIR/checks/discount.py\" schema", "points": 2},
+        {"name": "schema matches the generator", "run": "python3 tools/gen_schema.py --check", "points": 1},
+        {"name": "changelog names it", "run": "python3 tools/check_changelog.py && grep -qi discount CHANGELOG.md", "points": 2}
+      ]
+    }
+  ]
+}
