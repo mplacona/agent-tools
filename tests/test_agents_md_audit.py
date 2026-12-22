@@ -82,6 +82,14 @@ class Ablate(unittest.TestCase):
             log = subprocess.run(["git", "log", "-p"], cwd=ws, capture_output=True, text=True).stdout
             self.assertNotIn("secret old text", log)
 
+    def test_uncommitted_repo_gets_a_plain_message(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "sub").mkdir()
+            subprocess.run(["git", "init", "-q", d], check=True)
+            self.ev.repo = Path(d).resolve() / "sub"
+            with self.assertRaisesRegex(SystemExit, "isn't committed yet"):
+                ablate.workspace(self.ev, "minimal", Path(self.tmp.name))
+
     def test_smaller_text_wins_ties_and_near_ties(self):
         self.assertEqual(ablate.decide(self.ev, self.rows(90, 90))["keep"], "minimal")
         self.assertEqual(ablate.decide(self.ev, self.rows(99, 90))["keep"], "minimal")

@@ -82,7 +82,8 @@ def workspace(ev: Eval, cond: str, tmp: Path) -> Path:
     top = Path(sh(["git", "rev-parse", "--show-toplevel"], ev.repo).stdout.strip()).resolve()
     tree = "HEAD" if top == ev.repo else f"HEAD:{ev.repo.relative_to(top).as_posix()}"
     tar = tmp / "repo.tar"
-    subprocess.run(["git", "archive", "-o", str(tar), tree], cwd=top, check=True, capture_output=True)
+    if subprocess.run(["git", "archive", "-o", str(tar), tree], cwd=top, capture_output=True).returncode:
+        sys.exit(f"{ev.repo} isn't committed yet. Runs use the code at HEAD, so commit it and plan again.")
     with tarfile.open(tar) as t:
         t.extractall(ws, filter="data")
     tar.unlink()
